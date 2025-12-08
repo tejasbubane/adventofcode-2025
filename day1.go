@@ -12,7 +12,7 @@ func mod(x int, d int) int {
 	if x >= 0 { return x } else { return d + x }
 }
 
-func solve_part1(filename string) int {
+func parse(filename string) []string {
 	readFile, err := os.Open(filename)
 
 	if err != nil {
@@ -27,7 +27,11 @@ func solve_part1(filename string) int {
 	}
 
 	readFile.Close()
+	return fileLines
+}
 
+func solve_part1(filename string) int {
+	fileLines := parse(filename)
 	var location = 50
 	var result = 0
 
@@ -52,21 +56,7 @@ func solve_part1(filename string) int {
 }
 
 func solve_part2(filename string) int {
-	readFile, err := os.Open(filename)
-
-	if err != nil {
-		panic(err)
-	}
-	fileScanner := bufio.NewScanner(readFile)
-	fileScanner.Split(bufio.ScanLines)
-	var fileLines []string
-
-	for fileScanner.Scan() {
-		fileLines = append(fileLines, fileScanner.Text())
-	}
-
-	readFile.Close()
-
+	fileLines := parse(filename)
 	var location = 50
 	var result = 0
 	var prevLocation = 0
@@ -105,8 +95,8 @@ func solve_part2(filename string) int {
 }
 
 func main() {
-	fmt.Printf("Day 1 Part 1 [test data] = %d\n", solve_part1("data/day1_test.txt"));
-	fmt.Printf("Day 1 Part 2 [test data] = %d\n", solve_part2("data/day1_test.txt"));
-	fmt.Printf("Day 1 Part 1 [real data] = %d\n", solve_part1("data/day1.txt"));
-	fmt.Printf("Day 1 Part 2 [real data] = %d\n", solve_part2("data/day1.txt"));
+	fmt.Printf("Day 1 Part 1 [test data] = %d\n", solve_part1("data/day1_test.txt"))
+	fmt.Printf("Day 1 Part 2 [test data] = %d\n", solve_part2("data/day1_test.txt"))
+	fmt.Printf("Day 1 Part 1 [real data] = %d\n", solve_part1("data/day1.txt"))
+	fmt.Printf("Day 1 Part 2 [real data] = %d\n", solve_part2("data/day1.txt"))
 }
