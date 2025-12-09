@@ -1,4 +1,4 @@
-module github.com/tejasbubane/advent_of_code_2025
+module github.com/tejasbubane/adventofcode-2025
 
 go 1.25.5
 
